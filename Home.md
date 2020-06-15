@@ -1,11 +1,59 @@
-시놀로지 ssh 접속후 docker사용시 sudo 안하도록 설정방법
+### 시놀로지 ssh 접속후 docker사용시 sudo 안하도록 설정방법
+   - sudo synogroup —add docker {username}
+   - sudo chown root:docker /var/run/docker.sock
 
-sudo synogroup —add docker {username}
+### jenkins 컨테이너 내부에서 시놀로지 공유폴더 접근 설정
+   - sudo chown -R 1000:1000 /volume1/docker/jenkins/
+   - sudo chown -R 1000:1000 /var/run/docker.sock
 
-sudo chown root:docker /var/run/docker.sock
+### Nas Docker에서 젠킨스 띄우기
+   - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/jenkins/:/volume1/docker/jenkins/ --name jenkins jenkins/jenkins
 
-jenkins 컨테이너 내부에서 시놀로지 공유폴더 접근 설정
+### Jenkins 등록
+   - global tool configuration
+     1. JDK 추가 
+        * name : jdk1.8 
+        * version 선택 
+        * oracle id/pw 추가 
+   
+     2. Git 추가 
+        * Name : GitHub 
+        * Install automatically 체크 
 
-sudo chown -R 1000:1000 /volume1/docker/jenkins/
-
-sudo chown -R 1000:1000 /var/run/docker.sock
+     3. Maven 추가 
+        * Name : Maven 3.6.3 
+        * Install automatically 체크 
+        * Install from Apache 에서 3.6.3 선택 
+   
+     4. Credentials 
+        * Add Domain 에서 dev 추가 
+        * 추가된 Domain 선택 후 Add Credentials 선택 
+        * Username with password 
+        * Global 
+        * Username & Password : github 계정 
+        * ID : 계정 이름
+        * 추가
+	  
+     5. 새로운 Item 추가
+        * Git 주소 추가 및 계정 설정
+        * Branch 선택
+        * 빌드 유발 -> GitHub Hook trigger for GITScm polling 체크
+        * Build  
+          Add build step -> Invoke top-level Maven targets  
+	  Maven 3.6.3 선택  
+	  Goals : package  
+	  Properties: jasypt.encryptor.password=PasswordSaltSecret  
+	  Add build step -> Execute shell 선택<br>
+          + 생성된 jar를 배포 위치로 옮김<br>
+	  cp /var/jenkins_home/workspace/authorization-server/target/authorization-server-0.0.1-SNAPSHOT.jar /volume1/jenkins/authorization-server<br>
+          + 기존에 실행되던 컨테이너 종료 및 컨테이너/이미지 제거<br>
+          docker stop authorization-server || true && docker rm authorization-server || true<br>
+          + 도커 이미지 생성<br>
+          docker build -t authorization-server /volume1/jenkins/authorization-server<br>
+          + 컨테이너 실행  
+          docker run --name authorization-server -d -p 8095:8095 authorization-server:latest<br>
+    	  
+       6. 새탭 추가
+          - dev list 탭으로 추가  
+           [보기 수정] -> 작업필터 에서 authorization-server 선택
+   
