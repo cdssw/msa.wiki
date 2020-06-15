@@ -42,7 +42,7 @@
           Add build step -> Invoke top-level Maven targets  
 	  Maven 3.6.3 선택  
 	  Goals : package  
-	  Properties: jasypt.encryptor.password=PasswordSaltSecret  
+	  Properties: jasypt.encryptor.password={password}<br>  
 	  Add build step -> Execute shell 선택<br>
           + 생성된 jar를 배포 위치로 옮김<br>
 	  cp /var/jenkins_home/workspace/authorization-server/target/authorization-server-0.0.1-SNAPSHOT.jar /volume1/jenkins/authorization-server<br>
