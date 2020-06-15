@@ -3,11 +3,11 @@
    - sudo chown root:docker /var/run/docker.sock
 
 ### jenkins 컨테이너 내부에서 시놀로지 공유폴더 접근 설정
-   - sudo chown -R 1000:1000 /volume1/docker/jenkins/
+   - sudo chown -R 1000:1000 /volume1/docker/
    - sudo chown -R 1000:1000 /var/run/docker.sock
 
 ### Nas Docker에서 젠킨스 띄우기
-   - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/jenkins/:/volume1/docker/jenkins/ --name jenkins jenkins/jenkins
+   - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
 
 ### Jenkins 등록
    - global tool configuration
