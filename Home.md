@@ -9,6 +9,9 @@
 ### Nas Docker에서 젠킨스 띄우기
    - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
 
+### Docker에 kafka 띄우기
+    - docker-compose -f docker-compose.yml up -d
+
 ### Jenkins 등록
    - global tool configuration
      1. JDK 추가 
