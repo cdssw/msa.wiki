@@ -57,7 +57,9 @@
           docker build -t authorization-server /volume1/jenkins/authorization-server<br>
           + 컨테이너 실행  
           docker run --name authorization-server -d -p 8095:8095 authorization-server:latest<br>
-    	  
+    	  + 컨테이너 실행  
+          docker run --name api-gateway —-network eureka-network -d -p 8095:8095 authorization-server:latest<br>
+
        6. 새탭 추가
           - dev list 탭으로 추가  
            [보기 수정] -> 작업필터 에서 authorization-server 선택
