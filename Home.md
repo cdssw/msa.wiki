@@ -2,6 +2,7 @@
    - sudo synogroup —add docker {username}
    - sudo chown root:docker /var/run/docker.sock
    - sudo chmod 666 /var/run/docker.sock
+   - docker network create eureka-network
 
 ### jenkins 컨테이너 내부에서 시놀로지 공유폴더 접근 설정
    - sudo chown -R 1000:1000 /volume1/docker/
