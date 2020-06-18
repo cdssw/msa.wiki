@@ -12,27 +12,31 @@
    - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
 
 ### Docker에 kafka 띄우기
-    - docker-compose -f docker-compose.yml up -d
-
+bash
+```
+docker-compose -f docker-compose.yml up -d
+```
+docker-compose.yml
 ```
 version: '2'
-
 services:
   jenkins:
-    image: 'jenkins/jenkins:latest'
+    image: 'jenkins/jenkins'
     container_name: 'jenkins'
-    restart: always
     ports:
-      - '8100:8080'
-      - '50100:50000'
+      - '9999:8080'
+      - '50000:50000'
     expose:
       - '8080'
       - '50000'
     volumes:
-      - './jenkins_home:/var/jenkins_home'
+      - '/usr/local/bin/docker:/usr/bin/docker'
+      - '/var/run/docker.sock:/var/run/docker.sock'
+      - '/volume1/docker/:/volume1/docker/'
     environment:
       TZ: "Asia/Seoul"
 ```
+sudo docker-compose up -d
 
 ### Jenkins 등록
    - global tool configuration
