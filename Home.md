@@ -14,6 +14,26 @@
 ### Docker에 kafka 띄우기
     - docker-compose -f docker-compose.yml up -d
 
+```
+version: '2'
+
+services:
+  jenkins:
+    image: 'jenkins/jenkins:latest'
+    container_name: 'jenkins'
+    restart: always
+    ports:
+      - '8100:8080'
+      - '50100:50000'
+    expose:
+      - '8080'
+      - '50000'
+    volumes:
+      - './jenkins_home:/var/jenkins_home'
+    environment:
+      TZ: "Asia/Seoul"
+```
+
 ### Jenkins 등록
    - global tool configuration
      1. JDK 추가 
