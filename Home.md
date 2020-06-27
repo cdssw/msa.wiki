@@ -10,6 +10,12 @@
 
 ### Nas Docker에서 젠킨스 띄우기
    - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
+   - npm 설치
+   - sudo docker exec -it -u root jenkins bash로 접속
+   - curl -sL https://deb.nodesource.com/setup_12.x | bash -
+   - 젠킨스 NodeJs 플러그인 설치
+   - global tool configuration - NodeJs 추가 name: node, installation directory : /usr/bin 으로 설정 * auto install은 하지 않음
+
 
 ### Docker에 kafka 띄우기
 bash
