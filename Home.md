@@ -9,7 +9,7 @@
    - sudo chown -R 1000:1000 /var/run/docker.sock
 
 ### Nas Docker에서 젠킨스 띄우기
-   - sudo docker run -d -p 9999:8080 -p 50000:50000 -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
+   - sudo docker run -d -p 9999:8080 -p 50000:50000 -e TZ=Asia/Seoul -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/:/volume1/docker/ --name jenkins jenkins/jenkins
    - npm 설치
    - sudo docker exec -it -u root jenkins bash로 접속
    - curl -sL https://deb.nodesource.com/setup_12.x | bash -
