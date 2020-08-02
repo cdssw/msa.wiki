@@ -93,4 +93,49 @@ sudo docker-compose up -d
        6. 새탭 추가
           - dev list 탭으로 추가  
            [보기 수정] -> 작업필터 에서 authorization-server 선택
-   
+
+       7. 새로운 Item 추가 pipeline 추가 (프리스타일 말고 pipeline으로 등록시 아래와 같이 등록한다.)
+          pipeline 스크립트에 아래와 같이 추가한다.
+```
+pipeline {
+    agent any
+    tools {
+        maven 'Maven 3.6.3' 
+    }
+    stages {
+    	stage('parameter check') {
+    	    steps
+    		{
+    			 echo "Current workspace : ${workspace}"
+    			 sh 'mvn -version'
+    		}
+    	}
+        stage('clone project') {
+            steps {
+                git branch: 'master',
+                credentialsId: 'GitHub',
+                url: 'https://github.com/cdssw/meet.git'
+            }
+    	}
+    	stage('build') {
+            steps {
+            	sh 'mvn clean package -Djasypt.encryptor.password={password}'
+            }
+        }
+        stage('deploy') {
+            steps {
+            	sh 'cp /var/jenkins_home/workspace/meet-service/target/meet-*-SNAPSHOT.jar /volume1/docker/dev/meet-service'
+            	sh 'docker stop meet-service || true && docker rm meet-service || true && docker rmi meet-service || true'
+            	sh 'docker build -t meet-service /volume1/docker/dev/meet-service'
+            	sh 'docker run --name meet-service --network eureka-network -d -p 10000:10000 meet-service:latest'
+            	sh 'docker network connect kafka_default meet-service'
+            }
+        }
+    }
+    post { 
+        always { 
+            cleanWs()
+        }
+    }
+}
+```
