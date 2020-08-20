@@ -44,6 +44,10 @@ services:
 ```
 sudo docker-compose up -d
 
+### Nas Docker에서 이미지서버 띄우기
+   - sudo docker run -d -p 8100:80 -v /volume1/docker/file:/volume1/docker/file -v /volume1/docker/dev/img-server:/etc/nginx/conf.d:ro --name img-server nginx:latest
+   - 도커 접속 : docker exec -it 0b7a572905f4 /bin/bash
+
 ### Jenkins 등록
    - global tool configuration
      1. JDK 추가 
