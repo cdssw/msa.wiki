@@ -1,3 +1,7 @@
+### 시놀로지 재부팅시 아래의 명령어를 실행해야 함
+   - sudo chown root:docker /var/run/docker.sock
+   - sudo chmod 666 /var/run/docker.sock
+
 ### 시놀로지 ssh 접속후 docker사용시 sudo 안하도록 설정방법
    - sudo synogroup —add docker {username}
    - sudo chown root:docker /var/run/docker.sock
