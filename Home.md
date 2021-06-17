@@ -1,3 +1,6 @@
+### 시놀로지 인증서 갱신이 안되는 경우
+   - 제어판 → 보안 → 인증서에서 시스템 기본설정을 synology.me로 옮겼다가 다시 원래 dns인증서로 옮기면 적용된다.
+
 ### 시놀로지 재부팅시 아래의 명령어를 실행해야 함
    - sudo chown root:docker /var/run/docker.sock
    - sudo chmod 666 /var/run/docker.sock
