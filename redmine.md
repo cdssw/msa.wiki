@@ -42,7 +42,7 @@ sudo docker-compose up -d --build
    - docker exec -it redmine bash 로 도커로 접속
    - /home/redmine/data/plugins 폴더에서 위에서 압축푼 ckeditor 폴더를 /home/redmine/redmine/plugins 로 이동한다.
    - 이동된 폴더명은 redmine_ckeditor로 변경한다.
-   - /home/redmine/redmine로 이동
+   - /home/redmine/redmine/plugins/redmine_ckeditor로 이동
    - bundle install --without development test 명령 실행 후 아래와 같이 나오면 정상
 ```
 ...
