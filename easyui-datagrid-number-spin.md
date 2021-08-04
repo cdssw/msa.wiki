@@ -1,5 +1,5 @@
-<pre><code>
-</code></pre><!DOCTYPE html>
+```
+<!DOCTYPE html>
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -119,3 +119,4 @@
 	</script>
 </body>
 </html>
+```
