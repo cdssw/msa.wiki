@@ -1,3 +1,7 @@
+### 깃헙에서 git-receive-pack not permitted 에러가 발생하면서 push가 안되는 증상
+   - 보안정책 변경으로 [https://curryyou.tistory.com/344](https://curryyou.tistory.com/344) 이 내용 참고하여 토큰으로 로그인 해야함
+   - 깃헙에서 리파지토리 가져올때 아이디를 넣고 패스워드를 위에서 생성한 토큰으로 넣어야 됨
+
 ### 시놀로지 인증서 갱신이 안되는 경우
    - 제어판 → 보안 → 인증서에서 시스템 기본설정을 synology.me로 옮겼다가 다시 원래 dns인증서로 옮기면 적용된다.
 
