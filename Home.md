@@ -1,3 +1,12 @@
+### react localhost 테스트 방법
+   - http://locahost:3000 으로 휴대폰으로 접속하면 됨
+   - 크롬은 문제가 없음
+   - 사파리는 자동으로 https로 리디렉션 처리됨.
+   - 따라서 ngrok를 설치한다. npm install -g ngrok
+   - npm start를 통해서 웹사이트를 띄운다.
+   - 터미널에서 ngrok http localhost:3000 을 실행한다.
+   - ngrok에서 만들어진 https domain주소로 사파리에서 접속한다.
+
 ### 깃헙에서 git-receive-pack not permitted 에러가 발생하면서 push가 안되는 증상
    - 보안정책 변경으로 [https://curryyou.tistory.com/344](https://curryyou.tistory.com/344) 이 내용 참고하여 토큰으로 로그인 해야함
    - 깃헙에서 리파지토리 가져올때 아이디를 넣고 패스워드를 위에서 생성한 토큰으로 넣어야 됨
